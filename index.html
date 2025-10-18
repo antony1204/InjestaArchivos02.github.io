@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicación de Ingesta de Datos </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🚀 Aplicación de Ingesta de Datos</h1>
+    </header>
+
+    <main class="container">
+        <!-- Columna 1: Sección A - Bitcoin -->
+        <div class="column">
+            <section class="card">
+                <h2>💰 Sección A: Conversión USD a Bitcoin</h2>
+                <p class="description">Consulta el precio actual de Bitcoin y convierte una cantidad en USD</p>
+
+                <div class="input-group">
+                    <label for="usd-amount">Monto en USD:</label>
+                    <input type="number" id="usd-amount" placeholder="Ejemplo: 1000" min="0" step="0.01">
+                    <button onclick="consultarBitcoin()" class="btn-primary">Consultar</button>
+                </div>
+
+                <div id="resultado-bitcoin" class="resultado"></div>
+            </section>
+
+            <!-- Métricas de Bitcoin -->
+            <section class="card metricas">
+                <h3>📈 Benchmark y Métricas de Rendimiento - Bitcoin</h3>
+                <div id="metricas-bitcoin">
+                    <p class="no-data">Las métricas aparecerán después de consultar</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Columna 2: Sección B - Pokémon -->
+        <div class="column">
+            <section class="card">
+                <h2>🎮 Sección B: Información de Pokémon</h2>
+                <p class="description">Consulta datos de cualquier Pokémon usando la PokéAPI</p>
+
+                <div class="input-group">
+                    <label for="pokemon-name">Nombre del Pokémon:</label>
+                    <input type="text" id="pokemon-name" placeholder="Ejemplo: pikachu">
+                    <button onclick="consultarPokemon()" class="btn-primary">Consultar</button>
+                </div>
+
+                <div id="resultado-pokemon" class="resultado"></div>
+            </section>
+
+            <!-- Métricas de Pokémon -->
+            <section class="card metricas">
+                <h3>📈 Benchmark y Métricas de Rendimiento - Pokémon</h3>
+                <div id="metricas-pokemon">
+                    <p class="no-data">Las métricas aparecerán después de consultar</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Columna 3: Sección C - CSV -->
+        <div class="column">
+            <section class="card">
+                <h2>📊 Sección C: Procesamiento de Archivo CSV</h2>
+                <p class="description">Calcula la suma total de ventas desde un archivo CSV</p>
+
+                <div class="input-group">
+                    <button onclick="procesarCSVLocal()" class="btn-primary">Calcular desde ventas_locales.csv</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="csv-upload">O sube tu propio archivo CSV:</label>
+                    <input type="file" id="csv-upload" accept=".csv" onchange="procesarCSVSubido(event)">
+                </div>
+
+                <div id="resultado-csv" class="resultado"></div>
+            </section>
+
+            <!-- Métricas de CSV -->
+            <section class="card metricas">
+                <h3>📈 Benchmark y Métricas de Rendimiento - CSV</h3>
+                <div id="metricas-csv">
+                    <p class="no-data">Las métricas aparecerán después de procesar</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Columna 4: Sección D - SQL -->
+        <div class="column">
+            <section class="card">
+                <h2>🗄️ Sección D: Ejecución de Archivos .sql</h2>
+                <p class="description">Ejecuta scripts SQL en una base de datos SQLite en memoria</p>
+
+                <div class="input-group">
+                    <button onclick="procesarSQLLocal()" class="btn-primary">Calcular desde compras.sql</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="sql-upload">O sube tu propio archivo SQL:</label>
+                    <input type="file" id="sql-upload" accept=".sql">
+                </div>
+
+                <div id="resultado-sql" class="resultado"></div>
+            </section>
+
+            <!-- Métricas de SQL -->
+            <section class="card metricas">
+                <h3>📈 Benchmark y Métricas de Rendimiento - SQL</h3>
+                <div id="metricas-sql">
+                    <p class="no-data">Las métricas aparecerán después de ejecutar</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>DUEÑAS RAMOS EDUABEL ANTONY</p>
+    </footer>
+
+    <!-- Librería sql.js desde CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
